@@ -1,1 +1,29 @@
-export function chat(db){return `<article class="card full chat"><div><h3>Contextual chat</h3><p class="muted">Modes: Assistant · Memory Search · Respond As Me · Advisor · Reflect</p></div><div class="messages"><div class="bubble">I am not a generic chatbot. I answer using your preserved memories, confidence, and version history.</div><div class="bubble me">Respond as me: explain why this matters.</div><div class="bubble">You would probably say: “A memory engine matters because it models how I change, not just what I typed once.” This connects to ${db.memories[0]?.title}.</div></div><label><span class="muted">Mode</span><select><option>Assistant</option><option>Memory Search</option><option>Respond As Me</option><option>Advisor</option><option>Reflect</option></select></label><input placeholder="Ask with memory awareness..." /></article>`}
+import { escapeHtml } from './utils.js';
+
+const MODES = ['Assistant', 'Memory Search', 'Respond As Me', 'Advisor', 'Reflect'];
+
+export function renderChat(database) {
+  const anchor = database.memories[0];
+
+  return `
+    <article class="card full chat">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Not another chatbot</p>
+          <h2>Memory-aware conversation</h2>
+        </div>
+        <span class="pill">${MODES.length} modes</span>
+      </div>
+      <div class="messages">
+        <div class="bubble">I reference preserved memories, confidence, and version history before answering.</div>
+        <div class="bubble me">Respond as me: why does this product matter?</div>
+        <div class="bubble">You would probably say: “A memory engine matters because it models how I change, not just what I typed once.” This connects to ${escapeHtml(anchor?.title || 'your initial goal')}.</div>
+        <div class="bubble advisor">Advisor mode: if a belief has weak evidence, I should challenge it and ask what would change your mind.</div>
+      </div>
+      <div class="composer">
+        <select aria-label="Chat mode">${MODES.map((mode) => `<option>${mode}</option>`).join('')}</select>
+        <input placeholder="Ask with memory awareness..." />
+      </div>
+    </article>
+  `;
+}

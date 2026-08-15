@@ -1,1 +1,30 @@
-export function personality(db){const p=db.personality;return `<div class="cards"><article class="card wide"><h3>Personality model</h3><p class="muted">Continuously revised from onboarding answers, memories, behavior, and belief changes.</p>${Object.entries(p).map(([k,v])=>`<p><span class="pill">${k}</span> ${Array.isArray(v)?v.join(', '):v}</p>`).join('')}</article><article class="card"><h3>Onboarding questionnaire</h3><p class="muted">Capture communication style, humor, introversion, optimism, risk, decisions, optional politics/religion, career, interests, music, learning, creativity, leadership, stress, values, lifestyle, tech, books, and movies.</p><button class="primary" data-capture>Answer next prompt</button></article></div>`}
+import { escapeHtml } from './utils.js';
+
+const ONBOARDING_AREAS = [
+  'Communication style', 'Humor', 'Introversion', 'Optimism', 'Risk tolerance',
+  'Decision making', 'Politics optional', 'Religion optional', 'Career goals',
+  'Interests', 'Music taste', 'Learning style', 'Creativity', 'Leadership',
+  'Stress handling', 'Values', 'Lifestyle', 'Favorite technologies',
+  'Favorite books', 'Favorite movies'
+];
+
+export function renderPersonality(database) {
+  return `
+    <div class="cards">
+      <article class="card wide">
+        <p class="eyebrow">Adaptive owner model</p>
+        <h2>Personality profile</h2>
+        <p class="muted">This profile is a living hypothesis. Future evidence should update confidence without erasing previous versions.</p>
+        ${Object.entries(database.personality).map(([key, value]) => `
+          <p><span class="pill">${escapeHtml(key)}</span> ${escapeHtml(Array.isArray(value) ? value.join(', ') : value)}</p>
+        `).join('')}
+      </article>
+      <article class="card">
+        <h3>Onboarding questionnaire</h3>
+        <p class="muted">First launch should ask detailed questions before the engine pretends to know the owner.</p>
+        <div class="tag-cloud">${ONBOARDING_AREAS.map((area) => `<span>${escapeHtml(area)}</span>`).join('')}</div>
+        <button class="primary" data-capture>Capture answer</button>
+      </article>
+    </div>
+  `;
+}

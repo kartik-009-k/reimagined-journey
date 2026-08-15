@@ -1,2 +1,23 @@
-import {fmt} from './utils.js';
-export const timeline=db=>`<div class="card full"><h3>Master timeline</h3><div class="timeline">${db.memories.map(m=>`<div class="item dot"><strong>${m.title}</strong><p class="muted">${fmt(m.timelinePosition)} · ${m.type} · ${m.status}</p></div>`).join('')}</div></div>`;
+import { escapeHtml, formatDate } from './utils.js';
+
+export function renderTimeline(database) {
+  return `
+    <article class="card full">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Master timeline</p>
+          <h2>Everything in one chronological model</h2>
+        </div>
+        <span class="pill">${database.memories.length} events</span>
+      </div>
+      <div class="timeline">
+        ${database.memories.map((memory) => `
+          <div class="timeline-item">
+            <strong>${escapeHtml(memory.title)}</strong>
+            <p class="muted">${formatDate(memory.timelinePosition)} · ${escapeHtml(memory.type)} · ${escapeHtml(memory.status)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}

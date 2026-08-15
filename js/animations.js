@@ -1,1 +1,14 @@
-export function animateCounters(root=document){root.querySelectorAll('[data-count]').forEach(el=>{const target=Number(el.dataset.count);let n=0;const step=()=>{n+=Math.max(1,Math.ceil(target/28));el.textContent=Math.min(n,target);if(n<target)requestAnimationFrame(step)};step()})}
+export function animateCounters(root = document) {
+  root.querySelectorAll('[data-count]').forEach((element) => {
+    const target = Number(element.dataset.count);
+    let value = 0;
+
+    function tick() {
+      value += Math.max(1, Math.ceil(target / 32));
+      element.textContent = Math.min(value, target);
+      if (value < target) requestAnimationFrame(tick);
+    }
+
+    tick();
+  });
+}
