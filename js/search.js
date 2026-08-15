@@ -1,0 +1,2 @@
+import {tokenize} from './utils.js';
+export function search(db,q){const terms=tokenize(q);if(!terms.length)return db.memories;return db.memories.map(m=>{const hay=tokenize([m.title,m.description,m.type,m.source,...m.tags].join(' '));const score=terms.reduce((n,t)=>n+(hay.includes(t)?2:0)+hay.filter(h=>h.includes(t)).length,0);return {m,score}}).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.m)}

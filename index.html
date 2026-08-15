@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal AI Memory Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand"><span class="brand-mark">◇</span><div><strong>Mnemosyne</strong><small>Personal AI Memory Engine</small></div></div>
+    <nav id="mainNav" class="nav"></nav>
+    <button id="quickCapture" class="capture">⌘K Capture</button>
+  </aside>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">Digital brain status</p><h1 id="pageTitle">Dashboard</h1></div>
+      <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Search memories, beliefs, goals, projects..." /></label>
+    </header>
+    <section id="app" class="view" aria-live="polite"></section>
+  </main>
+  <dialog id="memoryDialog" class="modal">
+    <form id="memoryForm" method="dialog">
+      <div class="modal-head"><h2>Add evidence</h2><button value="cancel" class="icon-btn">×</button></div>
+      <div class="grid two">
+        <label>Title<input name="title" required /></label>
+        <label>Type<select name="type"></select></label>
+      </div>
+      <label>Description<textarea name="description" required rows="4"></textarea></label>
+      <div class="grid three">
+        <label>Confidence<input name="confidence" type="number" min="0" max="100" value="70" /></label>
+        <label>Importance<input name="importance" type="number" min="0" max="100" value="50" /></label>
+        <label>Tags<input name="tags" placeholder="ai, career" /></label>
+      </div>
+      <label>Source<input name="source" placeholder="conversation, journal, GitHub..." /></label>
+      <menu><button value="cancel">Cancel</button><button id="saveMemory" value="default" class="primary">Preserve memory</button></menu>
+    </form>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
